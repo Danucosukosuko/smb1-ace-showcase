@@ -8,4 +8,5 @@ emu(["-playmovie",P,"-lua",str(paths.ROOT/"tools/console/extract_reads.lua")],di
 L=[int(x) for x in open("reads.txt")];C=collections.Counter(L)
 print("filas",len(R),"lecturas",len(L),"frames con >1 lectura",[k for k in C if C[k]>1][:10],"sin lectura",[i for i in range(len(R)) if i not in C][:60],sum(i not in C for i in range(len(R))))
 print("primeras",L[:12],"filas pulsadas sin lectura",[(i,R[i]) for i in range(len(R)) if i not in C and any(R[i])][:20])
-open(paths.ROOT/"console/smb1-ace-showcase-controller-reads.bin","wb").write(bytes(v for i in L for v in R[i]))
+# lec cuenta frames ya avanzados: la lectura del frame i corresponde a la fila i-1
+open(paths.ROOT/"console/smb1-ace-showcase-controller-reads.bin","wb").write(bytes(v for i in L for v in (R[i-1] if i else (0,0))))
