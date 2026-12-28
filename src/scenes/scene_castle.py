@@ -1,0 +1,26 @@
+"""Castillo 8-4: la princesa ya ha ganado"""
+from script_engine import *
+def escena(s):
+    s.wait(40);c=C();c.rect(4,0,3,32,0x47).rect(22,0,8,32,0x47).pal(2,0,2,15,1).pal(3,0,3,15,0).pal(11,0,14,15,1)
+    c.text(2,3,"MARIO").text(2,18,"WORLD").text(2,25,"TIME").text(3,3,"999950").text(3,19,"8-4").pal(1,0,1,15,0)
+    s.scene("castillo",[(0x0F,0x30,0x10,0),(0x30,0x10,0),(0x27,0x16,0x07),(0x2A,0x1A,0x0A)],[(0x16,0x27,0x18),None,(0x16,0x30,0x27),(0x30,0x27,0x19)],c)
+    s.rowpal=dict(princesa=0,mario=2,luigi=3)
+    m=A(s,0,4,160,"st",("w1","w2"),voz="mario",put=False);pr=A(s,1,196,152,"pr",pal=2,voz="princesa");m.x=4;m.put(x=4,y=160)
+    s.sh("ju");s.show();s.mute=True;s.snd("event",4);m.walk(120);s.wait(16)
+    pr.say("GRACIAS MARIO!",9);pr.say("HAS GANADO!",9,hold=20);pr.say("TU AVENTURA HA TERMINADO.",9,hold=70)
+    s.hush();s.wait(20);s.callar();s.mute=False;m.say("Y MI BESO?",11,hold=8,rate=3);s.wait(20);s.grillos(3);s.wait(12)
+    pr.say("VETE DE AQUÍ!",9,rate=0,hold=0,hop=False);s.snd("sq2",8,"noise",1);s.flash([0x16,0x0F,0x16,0x0F]);m.fly(-4,-6.5,5,"ju");s.snd("sq2",0x80);s.shake(8,4);s.wait(50)
+    s.hush();s.wait(50)
+    m.put("st",x=2,y=160);m.walk(96,1);s.wait(14);m.say("Y UN ABRAZO?",11,hold=36)
+    pr.say("QUE TE VAYAS!",9,rate=0,hold=0,hop=False);s.snd("sq2",8,"noise",1);s.flash([0x16,0x0F,0x16,0x0F],2);m.fly(-6,-7,5,"ju");s.snd("sq2",0x80);s.shake(8,5);s.wait(60);s.hush();s.wait(60)
+    m.put("st",x=1,y=160)
+    for k in range(4):m.walk(7+k*6,.5);s.wait(16)
+    m.say("Y LA PROPINA?",11,x=2,hold=24,rate=3);s.snd("sq2",8);s.wait(6);s.col(0x1D,0x00,0x0F,0x30)
+    b=A(s,2,238,162,"bu",pal=3,flip=1);b.put(vx=-4);n=(238-38)//4;s.wait(n-1);m.fly(-4,-3,3,"ju");s.snd("sq1",8);s.shake(6,3);s.wait(26);s.hush();s.kill(2);s.wait(66)
+    # Luigi, por fin
+    s.col(0x1D,0x30,0x27,0x19);l=A(s,3,2,160,"st",("w1","w2"),pal=3,voz="luigi");l.walk(104,1);s.wait(10)
+    l.say("HOLA! SOY LUIGI!",11);s.wait(10);pr.say("QUIEN?",9,hold=44)
+    l.say("EL HERMANO DE MARIO.",11);s.wait(26);pr.say("MARIO TIENE HERMANO?",9,hold=30)
+    s.trombon();s.hush();l.say("VALE...",11,x=11,hold=30,rate=3);s.hush();l.walk(3,.75);l.off();s.wait(50)
+    pr.say("POR FIN SOLA...",9,hold=60);s.hush();s.wait(30);pr.say("YA PUEDES SALIR.",9,hold=20)
+    s.col(0x1D,0x1A,0x30,0x27);s.shake(6,2);s.snd("noise",2);b=A(s,2,254,144,"bof",pal=3,flip=1,put=False);b.x=254;b.put(x=254,y=144,vx=-.5);s.wait(26);b.put();s.wait(16)

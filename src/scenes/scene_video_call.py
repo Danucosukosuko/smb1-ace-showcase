@@ -1,0 +1,20 @@
+"""Videollamada"""
+from script_engine import *
+def escena(s):
+    if s.on:s.callar()
+    c=C();c.pal(0,0,15,15,0)
+    for r,x,n in((2,2,"BOWSER"),(2,17,"PRINCESA"),(12,2,"GOOMBA"),(12,17,"LUIGI")):c.box(r,x,9,13,0x26).text(r+1,x+1,n)
+    s.scene("videollamada",[(0x0F,0x30,0x12,0x10)],[(0x0F,0x36,0x17),None,(0x16,0x30,0x27),(0x1A,0x30,0x27)],c)
+    s.obj(2,s.sh("bof"),48,48,pal=3);s.obj(3,s.sh("bor"),32,56,pal=3)
+    p=A(s,0,180,56,"pr",pal=2,voz="princesa");g=A(s,1,48,144,"go",voz="goomba");l=A(s,4,180,144,"st",pal=3,voz="luigi");s.show();s.wait(30)
+    B=lambda t,**k:s.say("bowser",t,23,**k);P=lambda t,**k:p.say(t,23,**k)
+    B("SE ME OYE?",hold=20);P("SI.",hold=20);B("SE ME OYE?",hold=20);P("QUE SI.",hold=20);B("NO OIGO A NADIE.",hold=40)
+    P("GOOMBA - LEVANTA LA MANO.",hold=40);g.say("MUY GRACIOSA.",23,hold=50);s.hush()
+    for k in range(3):l.hop();s.wait(4)
+    s.say("mudo","LUIGI ESTA EN SILENCIO.",23,rate=1,hold=50)
+    for k in range(3):l.hop();s.wait(4)
+    P("ALGUIEN QUIERE DECIR ALGO?",hold=30)
+    for k in range(4):l.hop(-2.5,4);s.wait(2)
+    P("NADIE. PERFECTO.",hold=40);B("ESTO PODIA SER UN CORREO.",hold=50);s.hush()
+    for ids in((2,3),(0,),(1,)):s.kill(*ids);s.snd("sq1",2);s.wait(30)
+    s.wait(30);s.snd("sq2",0x20);s.say("mudo","MICROFONO ACTIVADO.",23,rate=1,hold=30);l.say("HOLA? AHORA SI?",23,hold=50);s.hush();s.grillos(2);s.wait(10)

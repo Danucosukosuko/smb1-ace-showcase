@@ -1,0 +1,6 @@
+# La ROM no se distribuye
+*.nes
+/rom/
+/build/
+__pycache__/
+*.pyc
